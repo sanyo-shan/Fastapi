@@ -15,5 +15,12 @@ class TodoCreate(TodoBase):
 class Todo(TodoBase):
     id: int
     class Config:
-        orm_mode = True # To convert python objects to JSON-compatible dicts
+        from_attributes = True # To convert python objects to JSON-compatible dicts
 
+
+"""
+This controls what an user can send to the API (TodoCreate) and what they will receive back (Todo).
+
+This is pydantic, not database
+
+"""

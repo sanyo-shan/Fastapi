@@ -5,6 +5,8 @@ from database import SessionLocal, Base, engine
 from models import Todo as TodoModel
 
 Base.metadata.create_all(bind = engine)
+# Create tables if they don't exist / 
+# Reads metadata from all models, sends CREATE TABLE query to DB.
 
 app = FastAPI()
 
@@ -59,3 +61,33 @@ def delete_todo(todo_id: int, db: Session = Depends(get_db)):
     db.delete(todo)
     db.commit()
     return {"detail": "Todo deleted"}
+
+
+"""
+Flow:
+
+FastAPI receives JSON
+
+Converts JSON → TodoCreate (Pydantic)
+
+Validates types
+
+Injects DB session
+
+Converts Pydantic → SQLAlchemy model
+
+Commits to DB
+
+Returns response_model (Todo schema)
+
+Closes session
+
+
+| Layer            | File        | Responsibility         |
+| ---------------- | ----------- | ---------------------- |
+| API Layer        | main.py     | Request handling       |
+| Validation Layer | schema.py   | Input/Output structure |
+| DB Layer         | model.py    | Table structure        |
+| Connection Layer | database.py | DB config              |
+
+"""
